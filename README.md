@@ -11,7 +11,9 @@ Aplikasi desktop sederhana berbasis Rust untuk melihat apa yang memenuhi drive d
 - Perkiraan asal folder dari aturan bawaan, registry, info `.exe`, dan nama
 - Ringkasan isi folder dan pencarian web (hanya saat diklik)
 - Analisis drive: 100 file terbesar dan perubahan sejak analisis sebelumnya
+- Jumlah item dan total ukuran folder yang sedang dibuka
 - Aturan tambahan lewat `rules.toml`
+
 
 ## Cara menjalankan
 

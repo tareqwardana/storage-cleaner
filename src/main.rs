@@ -287,6 +287,7 @@ impl eframe::App for App {
                 items.reverse();
             }
             let total: u64 = items.iter().map(|i| i.size).sum();
+            ui.label(format!("{} item, total {}", items.len(), human(total)));
             let needle = self.filter.to_lowercase();
             items.retain(|i| {
                 i.path.file_name().map_or(false, |n| n.to_string_lossy().to_lowercase().contains(&needle))
