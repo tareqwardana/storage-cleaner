@@ -444,7 +444,30 @@ impl eframe::App for App {
     }
 }
 
+#[link(name = "shell32")]
+extern "system" {
+    fn IsUserAnAdmin() -> i32;
+    fn ShellExecuteW(hwnd: isize, op: *const u16, file: *const u16,
+        params: *const u16, dir: *const u16, show: i32) -> isize;
+}
+
+/// true kalau salinan baru sebagai Admin berhasil dijalankan.
+fn relaunch_as_admin() -> bool {
+    use std::os::windows::ffi::OsStrExt;
+    if unsafe { IsUserAnAdmin() } != 0 {
+        return false;
+    }
+    let Ok(exe) = std::env::current_exe() else { return false };
+    let file: Vec<u16> = exe.as_os_str().encode_wide().chain(Some(0)).collect();
+    let verb: Vec<u16> = "runas\0".encode_utf16().collect();
+    let null = std::ptr::null();
+    unsafe { ShellExecuteW(0, verb.as_ptr(), file.as_ptr(), null, null, 1) > 32 }
+}
+
 fn main() -> eframe::Result {
+    if !cfg!(debug_assertions) && relaunch_as_admin() {
+    return Ok(());
+    }
     eframe::run_native(
         concat!("Storage Cleaner v", env!("CARGO_PKG_VERSION")),
         eframe::NativeOptions::default(),
